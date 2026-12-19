@@ -209,6 +209,22 @@ You can also view monitoring here:
 
 The original data ends in August 2018, so forecast error stays empty until a later month of actual sales arrives. Repeat-purchase ROC-AUC uses buyers whose 180-day window has already closed.
 
+## GitHub checks
+
+The repository is [Customer_360_Project](https://github.com/Visheshrb/Customer_360_Project).
+Pushing code does not deploy the API. GitHub Actions runs the model tests that
+do not need your local PostgreSQL.
+
+After a push to `main`, open the [Actions tab](https://github.com/Visheshrb/Customer_360_Project/actions).
+A green check means those tests passed. A red X means open the failed run and
+read the log.
+
+If the Actions tab says workflows are disabled, open **Settings → Actions →
+General** and choose **Allow all actions**, then rerun the workflow.
+
+The full local suite, including API, live PostgreSQL, and order simulation,
+still runs on your computer:
+
 ## Check the results
 
 Run the initial refresh first, then:
