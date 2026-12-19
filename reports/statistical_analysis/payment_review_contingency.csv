@@ -1,0 +1,6 @@
+payment_type,High (≥4),Low (≤2),Mid (>2 to <4)
+boleto,15119,2824,1693
+credit_card,57399,10905,6087
+debit_card,1206,197,118
+not_defined,0,2,1
+voucher,2304,520,297

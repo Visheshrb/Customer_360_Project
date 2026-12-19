@@ -1,0 +1,2 @@
+test,n_late,n_on_time_early,median_late_review,median_on_time_early_review,mann_whitney_u,p_value,rank_biserial_late_minus_on_time,effect_ci_2.5_pct,effect_ci_97.5_pct
+Late vs on-time/early review score,7661,88163,2.0,5.0,150680825.5,0.0,-0.55381376887188,-0.5659440827631363,-0.5415586065801747

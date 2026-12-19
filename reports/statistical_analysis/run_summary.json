@@ -1,0 +1,14 @@
+{
+  "raw_data_directory": "D:\\Vishesh\\Projects\\Customer 360\\Customer-360-Analytics\\data",
+  "delivered_orders_analyzed": 96478,
+  "unique_customers_analyzed": 93358,
+  "test_1_p_value": 0.0,
+  "test_2_p_value": 0.0,
+  "test_3_p_value": 8.160319935778887e-06,
+  "holm_adjusted_p_values": [
+    0.0,
+    0.0,
+    8.160319935778887e-06
+  ],
+  "random_state": 42
+}

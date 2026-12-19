@@ -1,0 +1,4 @@
+test,p_value,effect_size,effect_size_name,p_holm,significant_after_holm_0_05
+Repeat vs one-time customer spend,0.0,0.49442205155031704,Rank-biserial (Repeat minus One-time),0.0,True
+Late vs on-time/early review score,0.0,-0.55381376887188,Rank-biserial (Late minus On-time/Early),0.0,True
+Payment method vs review rating band,8.160319935778887e-06,0.013841837498859474,Cramer's V,8.160319935778887e-06,True

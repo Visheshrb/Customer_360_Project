@@ -1,0 +1,14 @@
+{
+  "selected_model": "Naive",
+  "selection_metric": "rolling one-step MAE",
+  "training_window": [
+    "2017-01-01",
+    "2018-08-01"
+  ],
+  "forecast_months": [
+    "2018-09-01",
+    "2018-10-01",
+    "2018-11-01"
+  ],
+  "interval": "approx. 80% from rolling RMSE * sqrt(horizon)"
+}

@@ -1,0 +1,2 @@
+test,n_repeat,n_one_time,median_repeat_spend_brl,median_one_time_spend_brl,mann_whitney_u,p_value,rank_biserial_repeat_minus_one_time,effect_ci_2.5_pct,effect_ci_97.5_pct
+Repeat vs one-time customer spend,2801,90557,182.10000000000002,86.96,189530194.0,0.0,0.49442205155031704,0.47762355968106096,0.509924995335209

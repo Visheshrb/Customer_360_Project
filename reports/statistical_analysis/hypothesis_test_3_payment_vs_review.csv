@@ -1,0 +1,2 @@
+test,n_orders,chi_square,degrees_of_freedom,p_value,cramers_v,cells_expected_below_5,total_contingency_cells
+Payment method vs review rating band,98672,37.81041285701059,8,8.160319935778887e-06,0.013841837498859474,3,15

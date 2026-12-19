@@ -1,0 +1,7 @@
+**
+!requirements-api.txt
+!api/
+!api/*.py
+!src/
+!src/db_connection.py
+**/__pycache__/

@@ -1,0 +1,2 @@
+test,one_time_n,repeat_n,one_time_median,repeat_median,U_statistic,p_value,rank_biserial_effect,significant_at_0.05
+Mann–Whitney U,90557,5921,86.96,81.5,259207057.0,1.8664289253746446e-05,0.033148602914361724,True
