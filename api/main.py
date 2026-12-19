@@ -2,14 +2,18 @@
 
 import json
 from datetime import date, datetime
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.db_connection import engine
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 app = FastAPI(
     title="Customer 360",
@@ -110,6 +114,37 @@ CUSTOMERS = """
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request: Request, exc: SQLAlchemyError):
     return JSONResponse(status_code=503, content={"detail": "Customer 360 data unavailable."})
+
+
+def _dashboard_page(filename: str):
+    page = FRONTEND_DIR / filename
+    if not page.exists():
+        raise HTTPException(404, "Dashboard is missing.")
+    return FileResponse(page)
+
+
+@app.get("/", include_in_schema=False)
+def dashboard():
+    """Overview page. The browser then calls the JSON endpoints below."""
+    return _dashboard_page("index.html")
+
+
+@app.get("/ui/customers", include_in_schema=False)
+def customers_page():
+    """Customer browser. JSON stays at /customers."""
+    return _dashboard_page("customers.html")
+
+
+@app.get("/ui/forecast", include_in_schema=False)
+def forecast_page():
+    """Forecast page. JSON stays at /forecast."""
+    return _dashboard_page("forecast.html")
+
+
+@app.get("/ui/monitoring", include_in_schema=False)
+def monitoring_page():
+    """Monitoring page. JSON stays at /monitoring."""
+    return _dashboard_page("monitoring.html")
 
 
 @app.get("/health")
@@ -214,3 +249,6 @@ def monitoring_history(limit: int = Query(20, ge=1, le=100)):
             """),
             {"limit": limit},
         ).mappings().all()
+
+
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")

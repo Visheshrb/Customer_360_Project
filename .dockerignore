@@ -4,4 +4,6 @@
 !api/*.py
 !src/
 !src/db_connection.py
+!frontend/
+!frontend/**
 **/__pycache__/

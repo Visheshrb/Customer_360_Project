@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer 360 · Overview</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="overview">
+  <div class="app">
+    <aside class="sidebar">
+      <p class="eyebrow">Internal analytics</p>
+      <strong>Customer 360</strong>
+      <nav>
+        <a href="/" class="active">Overview</a>
+        <a href="/ui/customers">Customers</a>
+        <a href="/ui/forecast">Forecast</a>
+        <a href="/ui/monitoring">Monitoring</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Snapshot</p>
+          <h1>Overview</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="health-pill" class="pill">Checking API…</span>
+          <span id="snapshot-label" class="muted">Snapshot —</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro card">
+          <h2>What this project does</h2>
+          <p>
+            Customer 360 reads historical Brazilian Olist orders, groups buyers by recency,
+            order count and product spend, scores whether a first-time buyer looked likely
+            to place a second order within 180 days, and forecasts the next three months of
+            product revenue in BRL.
+          </p>
+          <ol class="flow">
+            <li><strong>PostgreSQL</strong> stores delivered orders</li>
+            <li><strong>Refresh</strong> writes segments, scores, forecast and monitoring</li>
+            <li><strong>FastAPI</strong> serves the last published snapshot</li>
+            <li><strong>This dashboard</strong> reads those JSON endpoints</li>
+          </ol>
+          <p class="note">
+            Requests do not retrain models. Repeat scores are experimental ranking scores,
+            not calibrated purchase chances. The forecast starts after the last observed
+            month in the data, not after today’s date.
+          </p>
+        </section>
+
+        <p id="error-banner" class="banner hidden" role="alert"></p>
+
+        <section class="kpis" aria-label="Snapshot totals">
+          <article class="card kpi">
+            <p class="label">Buyers with delivered orders</p>
+            <p id="kpi-customers" class="value">—</p>
+          </article>
+          <article class="card kpi">
+            <p class="label">Delivered orders</p>
+            <p id="kpi-orders" class="value">—</p>
+          </article>
+          <article class="card kpi">
+            <p class="label">Product spending</p>
+            <p id="kpi-spend" class="value">—</p>
+            <p class="hint">BRL, freight excluded</p>
+          </article>
+          <article class="card kpi">
+            <p class="label">Actual repeat buyers</p>
+            <p id="kpi-repeat" class="value">—</p>
+          </article>
+        </section>
+
+        <section class="grid-2">
+          <article class="card">
+            <h2>Customer segments</h2>
+            <p class="muted">K-Means groups buyers from recency, order count and spend.</p>
+            <div id="segments" class="bars"></div>
+          </article>
+          <article class="card">
+            <h2>Model health</h2>
+            <p id="monitor-status" class="muted">Loading monitoring snapshot…</p>
+            <dl id="monitor-metrics" class="metrics"></dl>
+            <ul id="monitor-alerts" class="alerts"></ul>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Customer lookup</h2>
+              <p class="muted">Sample rows from <code>/customers</code>. Open <a href="/ui/customers">Customers</a> to browse more rows.</p>
+            </div>
+            <form id="lookup-form" class="lookup">
+              <label class="sr-only" for="customer-id">Customer unique ID</label>
+              <input id="customer-id" name="customer-id" placeholder="customer_unique_id" autocomplete="off">
+              <button type="submit">Look up</button>
+            </form>
+          </div>
+          <div id="customer-detail" class="detail hidden"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>State</th>
+                  <th>Segment</th>
+                  <th>Orders</th>
+                  <th>Spend</th>
+                  <th>Repeat score</th>
+                </tr>
+              </thead>
+              <tbody id="customer-rows">
+                <tr><td colspan="6" class="muted">Loading customers…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Revenue forecast</h2>
+          <p class="muted">Next three months after the last observed month. Interval is about 80%. Full view: <a href="/ui/forecast">Forecast</a>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Forecast</th>
+                  <th>Lower 80%</th>
+                  <th>Upper 80%</th>
+                  <th>Model</th>
+                </tr>
+              </thead>
+              <tbody id="forecast-rows">
+                <tr><td colspan="5" class="muted">Loading forecast…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Local read-only dashboard. API docs:
+        <a href="/docs">/docs</a>
+        · Health:
+        <a href="/health">/health</a>
+      </footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

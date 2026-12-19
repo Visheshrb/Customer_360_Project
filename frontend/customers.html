@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer 360 · Customers</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="customers">
+  <div class="app">
+    <aside class="sidebar">
+      <p class="eyebrow">Internal analytics</p>
+      <strong>Customer 360</strong>
+      <nav>
+        <a href="/">Overview</a>
+        <a href="/ui/customers" class="active">Customers</a>
+        <a href="/ui/forecast">Forecast</a>
+        <a href="/ui/monitoring">Monitoring</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Buyers</p>
+          <h1>Customers</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="health-pill" class="pill">Checking API…</span>
+          <span id="snapshot-label" class="muted">Snapshot —</span>
+        </div>
+      </header>
+
+      <main>
+        <p id="error-banner" class="banner hidden" role="alert"></p>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Customer lookup</h2>
+              <p class="muted">Browse published buyers or paste a <code>customer_unique_id</code>.</p>
+            </div>
+            <form id="lookup-form" class="lookup">
+              <label class="sr-only" for="customer-id">Customer unique ID</label>
+              <input id="customer-id" name="customer-id" placeholder="customer_unique_id" autocomplete="off">
+              <button type="submit">Look up</button>
+            </form>
+          </div>
+          <div id="customer-detail" class="detail hidden"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>City</th>
+                  <th>State</th>
+                  <th>Segment</th>
+                  <th>Recency</th>
+                  <th>Orders</th>
+                  <th>Spend</th>
+                  <th>Repeat score</th>
+                </tr>
+              </thead>
+              <tbody id="customer-rows">
+                <tr><td colspan="8" class="muted">Loading customers…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button type="button" id="prev-page">Previous</button>
+            <span id="page-label" class="muted">Rows 1–25</span>
+            <button type="button" id="next-page">Next</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Local read-only dashboard. API docs:
+        <a href="/docs">/docs</a>
+      </footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

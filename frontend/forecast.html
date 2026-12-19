@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer 360 · Forecast</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="forecast">
+  <div class="app">
+    <aside class="sidebar">
+      <p class="eyebrow">Internal analytics</p>
+      <strong>Customer 360</strong>
+      <nav>
+        <a href="/">Overview</a>
+        <a href="/ui/customers">Customers</a>
+        <a href="/ui/forecast" class="active">Forecast</a>
+        <a href="/ui/monitoring">Monitoring</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Revenue</p>
+          <h1>Forecast</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="health-pill" class="pill">Checking API…</span>
+          <span id="snapshot-label" class="muted">Snapshot —</span>
+        </div>
+      </header>
+
+      <main>
+        <p id="error-banner" class="banner hidden" role="alert"></p>
+
+        <section class="kpis kpis-3" aria-label="Forecast context">
+          <article class="card kpi">
+            <p class="label">Last observed month</p>
+            <p id="last-month" class="value">—</p>
+          </article>
+          <article class="card kpi">
+            <p class="label">Last month actual revenue</p>
+            <p id="last-actual" class="value">—</p>
+            <p class="hint">BRL, freight excluded</p>
+          </article>
+          <article class="card kpi">
+            <p class="label">Forecast model</p>
+            <p id="forecast-model" class="value">—</p>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2>Next three months</h2>
+          <p class="muted">These months start after the last observed month in the data, not after today’s date. The interval is about 80%.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Forecast</th>
+                  <th>Lower 80%</th>
+                  <th>Upper 80%</th>
+                  <th>Model</th>
+                </tr>
+              </thead>
+              <tbody id="forecast-rows">
+                <tr><td colspan="5" class="muted">Loading forecast…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Local read-only dashboard. API docs:
+        <a href="/docs">/docs</a>
+      </footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

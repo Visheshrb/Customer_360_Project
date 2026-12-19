@@ -18,6 +18,7 @@ It runs on your computer. No cloud account is required. GitHub stores the code. 
 | PostgreSQL | Source orders plus published Customer 360 tables |
 | Refresh | Scores current delivered customers and writes a new snapshot |
 | FastAPI | Read-only lookup of customers, scores, forecast and monitoring |
+| Dashboard | Four internal pages at `/`, `/ui/customers`, `/ui/forecast` and `/ui/monitoring` |
 | Prefect | Optional nightly refresh at 2 AM |
 | Power BI | Dashboard over the published PostgreSQL tables |
 | Monitoring | Snapshot after each refresh, compared with the first baseline |
@@ -29,6 +30,7 @@ The original snapshot has 93,358 buyers, 96,478 delivered orders and R$13,221,49
 
 ```text
 api/                 FastAPI app
+frontend/            Internal dashboard: overview, customers, forecast, monitoring
 data/                Original Olist CSVs and cleaned tables
 integration/         Refresh, simulation, Prefect schedule, Power BI prep, monitoring printout
 ml/                  Segmentation, repeat purchase, forecast, model loading, monitoring
@@ -115,7 +117,14 @@ Failed writes roll back. New orders must already be in PostgreSQL. The refresh d
 .\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [the interactive API](http://127.0.0.1:8000/docs). Expand an endpoint, click **Try it out**, then **Execute**. Stop the server with `Ctrl+C`.
+Open the [internal dashboard](http://127.0.0.1:8000/). FastAPI serves the pages from `frontend/` and each page calls the JSON endpoints on the same server. The HTML pages and the JSON API use different paths, so `/customers` stays JSON while `/ui/customers` is the customer page. Open [the interactive API](http://127.0.0.1:8000/docs) to try endpoints by hand. Expand an endpoint, click **Try it out**, then **Execute**. Stop the server with `Ctrl+C`.
+
+Dashboard pages:
+
+- [Overview](http://127.0.0.1:8000/) explains the project and shows snapshot totals, segment mix, a short customer sample, and the forecast.
+- [Customers](http://127.0.0.1:8000/ui/customers) browses buyers 25 at a time and looks up one `customer_unique_id`.
+- [Forecast](http://127.0.0.1:8000/ui/forecast) shows the last observed month and the next three forecast months.
+- [Monitoring](http://127.0.0.1:8000/ui/monitoring) shows the latest model-health check and recent refresh history.
 
 - [Health](http://127.0.0.1:8000/health) checks that PostgreSQL can return the published outputs.
 - [Summary](http://127.0.0.1:8000/summary) shows customer count, delivered orders, actual repeat buyers and product spending.
@@ -181,9 +190,9 @@ Start Docker Desktop. The container uses the existing Windows PostgreSQL server 
 docker compose up -d --build --wait
 ```
 
-Open [Docker API docs](http://127.0.0.1:8001/docs). Run `docker compose down` to stop it. You do not need both API servers. Prefect and the ML pipeline run on the host.
+Open the [Docker dashboard](http://127.0.0.1:8001/) or [Docker API docs](http://127.0.0.1:8001/docs). The other pages are `/ui/customers`, `/ui/forecast` and `/ui/monitoring` on port 8001. Run `docker compose down` to stop it. You do not need both API servers. Prefect and the ML pipeline run on the host.
 
-If you change `api/main.py`, rebuild the image before using the Docker API again.
+If you change `api/main.py` or `frontend/`, rebuild the image before using the Docker API again.
 
 ## Monitor the models
 
@@ -252,6 +261,6 @@ The original forecast covers September to November 2018. Pipeline tests verify b
 1. Create `.venv` and `.env`.
 2. Confirm PostgreSQL with `src\verify_database.py`.
 3. Run `python -m integration.build_customer360`.
-4. Start the API and open `/docs`, `/customers`, `/forecast` and `/monitoring`.
+4. Start the API and open `/`, `/ui/customers`, `/ui/forecast`, `/ui/monitoring`, and `/docs`.
 5. Optionally simulate an order, start Prefect, or refresh Power BI.
 6. Run `pytest tests/ -q`.

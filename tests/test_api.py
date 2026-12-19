@@ -9,6 +9,25 @@ from api.main import app, engine
 client = TestClient(app)
 
 
+def test_dashboard_page():
+    pages = {
+        "/": "Overview",
+        "/ui/customers": "Customers",
+        "/ui/forecast": "Forecast",
+        "/ui/monitoring": "Monitoring",
+    }
+    for path, title in pages.items():
+        page = client.get(path)
+        assert page.status_code == 200
+        assert "text/html" in page.headers["content-type"]
+        assert title in page.text
+    assert client.get("/static/app.js").status_code == 200
+    assert client.get("/static/styles.css").status_code == 200
+    assert client.get("/customers?limit=1").headers["content-type"].startswith("application/json")
+    assert client.get("/forecast").headers["content-type"].startswith("application/json")
+    assert client.get("/monitoring").headers["content-type"].startswith("application/json")
+
+
 def test_health_and_summary():
     assert client.get("/health").json() == {"status": "ok"}
     summary = client.get("/summary").json()

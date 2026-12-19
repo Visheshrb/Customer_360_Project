@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer 360 · Monitoring</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-page="monitoring">
+  <div class="app">
+    <aside class="sidebar">
+      <p class="eyebrow">Internal analytics</p>
+      <strong>Customer 360</strong>
+      <nav>
+        <a href="/">Overview</a>
+        <a href="/ui/customers">Customers</a>
+        <a href="/ui/forecast">Forecast</a>
+        <a href="/ui/monitoring" class="active">Monitoring</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Model health</p>
+          <h1>Monitoring</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="health-pill" class="pill">Checking API…</span>
+          <span id="snapshot-label" class="muted">Snapshot —</span>
+        </div>
+      </header>
+
+      <main>
+        <p id="error-banner" class="banner hidden" role="alert"></p>
+
+        <section class="card">
+          <h2>Latest refresh check</h2>
+          <p id="monitor-status" class="muted">Loading monitoring snapshot…</p>
+          <dl id="monitor-metrics" class="metrics metrics-3"></dl>
+          <ul id="monitor-alerts" class="alerts"></ul>
+          <p class="note">
+            <code>baseline_created</code> is the first snapshot.
+            <code>ok</code> means later checks stayed close to that baseline.
+            <code>warning</code> means one or more checks moved beyond the saved limits.
+            Warnings do not block publishing.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Recent history</h2>
+          <p class="muted">Newest refresh checks first.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Checked at</th>
+                  <th>Status</th>
+                  <th>Alerts</th>
+                  <th>Customers</th>
+                  <th>Mean score</th>
+                  <th>ROC-AUC</th>
+                  <th>Forecast error</th>
+                </tr>
+              </thead>
+              <tbody id="history-rows">
+                <tr><td colspan="7" class="muted">Loading history…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Local read-only dashboard. API docs:
+        <a href="/docs">/docs</a>
+      </footer>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
